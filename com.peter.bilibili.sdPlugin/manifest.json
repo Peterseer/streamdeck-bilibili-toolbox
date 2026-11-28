@@ -1,0 +1,357 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "B 站工具箱",
+  "Description": "Bilibili shortcuts, avatar, followers, and four video-control dials with a Chrome / Edge extension. Original Bilibili icons. Unofficial personal plugin.",
+  "Author": "Peter",
+  "Version": "1.2.1.0",
+  "UUID": "com.peter.bilibili",
+  "Icon": "imgs/plugin",
+  "Category": "B 站工具箱",
+  "CategoryIcon": "imgs/category",
+  "CodePath": "bin/plugin.js",
+  "Nodejs": {
+    "Version": "24"
+  },
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "PropertyInspectorPath": "ui/settings.html",
+  "Actions": [
+    {
+      "UUID": "com.peter.bilibili.home",
+      "Name": "打开 B 站",
+      "Icon": "imgs/actions/home",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "打开 B 站",
+      "States": [
+        {
+          "Image": "imgs/keys/home",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/bilibili.json",
+        "TriggerDescription": {
+          "Push": "打开页面",
+          "Rotate": "无操作",
+          "Touch": "打开页面",
+          "LongTouch": "打开页面"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.dynamic",
+      "Name": "打开动态",
+      "Icon": "imgs/actions/dynamic",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "打开动态",
+      "States": [
+        {
+          "Image": "imgs/keys/dynamic",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/bilibili.json",
+        "TriggerDescription": {
+          "Push": "打开页面",
+          "Rotate": "无操作",
+          "Touch": "打开页面",
+          "LongTouch": "打开页面"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.live",
+      "Name": "直播个人中心",
+      "Icon": "imgs/actions/live",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "直播个人中心",
+      "States": [
+        {
+          "Image": "imgs/keys/live",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/bilibili.json",
+        "TriggerDescription": {
+          "Push": "打开页面",
+          "Rotate": "无操作",
+          "Touch": "打开页面",
+          "LongTouch": "打开页面"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.profile",
+      "Name": "个人主页 · 头像",
+      "Icon": "imgs/actions/profile",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "个人主页 · 头像",
+      "States": [
+        {
+          "Image": "imgs/keys/profile",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/bilibili.json",
+        "TriggerDescription": {
+          "Push": "打开页面",
+          "Rotate": "无操作",
+          "Touch": "打开页面",
+          "LongTouch": "打开页面"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.followers",
+      "Name": "当前粉丝数量",
+      "Icon": "imgs/actions/followers",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "短按刷新粉丝数；长按打开粉丝页。旋钮右转显示万/亿，左转显示完整数字。",
+      "States": [
+        {
+          "Image": "imgs/keys/followers",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/bilibili.json",
+        "TriggerDescription": {
+          "Push": "刷新粉丝数；长按打开粉丝页",
+          "Rotate": "左：精确数值；右：万/亿",
+          "Touch": "刷新粉丝数",
+          "LongTouch": "打开粉丝页"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.favorites",
+      "Name": "我的收藏",
+      "Icon": "imgs/actions/favorites",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "我的收藏",
+      "States": [
+        {
+          "Image": "imgs/keys/favorites",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/bilibili.json",
+        "TriggerDescription": {
+          "Push": "打开页面",
+          "Rotate": "无操作",
+          "Touch": "打开页面",
+          "LongTouch": "打开页面"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.history",
+      "Name": "观看历史",
+      "Icon": "imgs/actions/history",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "观看历史",
+      "States": [
+        {
+          "Image": "imgs/keys/history",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/bilibili.json",
+        "TriggerDescription": {
+          "Push": "打开页面",
+          "Rotate": "无操作",
+          "Touch": "打开页面",
+          "LongTouch": "打开页面"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.creator",
+      "Name": "创作中心",
+      "Icon": "imgs/actions/creator",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "创作中心",
+      "States": [
+        {
+          "Image": "imgs/keys/creator",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/bilibili.json",
+        "TriggerDescription": {
+          "Push": "打开页面",
+          "Rotate": "无操作",
+          "Touch": "打开页面",
+          "LongTouch": "打开页面"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.navigator",
+      "Name": "B 站导航旋钮",
+      "Icon": "imgs/actions/navigator",
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "旋转切换 B 站入口，按下或轻触打开。",
+      "States": [
+        {
+          "Image": "imgs/keys/navigator",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/bilibili.json",
+        "TriggerDescription": {
+          "Push": "打开页面",
+          "Rotate": "切换入口",
+          "Touch": "打开页面",
+          "LongTouch": "打开页面"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.media-seek",
+      "Name": "视频 · 进度",
+      "Icon": "imgs/actions/media-seek",
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "视频 · 进度",
+      "States": [
+        {
+          "Image": "imgs/keys/media-seek",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/media.json",
+        "TriggerDescription": {
+          "Rotate": "点播每格 5 秒，停转后跳转",
+          "Push": "播放 / 暂停。点播按住转动每格 30 秒",
+          "Touch": "播放 / 暂停"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.media-volume",
+      "Name": "视频 · 音量",
+      "Icon": "imgs/actions/media-volume",
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "视频 · 音量",
+      "States": [
+        {
+          "Image": "imgs/keys/media-volume",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/media.json",
+        "TriggerDescription": {
+          "Rotate": "每格 5%；按住旋转 1%",
+          "Push": "静音 / 恢复",
+          "Touch": "静音 / 恢复"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.media-danmaku",
+      "Name": "视频 · 弹幕",
+      "Icon": "imgs/actions/media-danmaku",
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "视频 · 弹幕",
+      "States": [
+        {
+          "Image": "imgs/keys/media-danmaku",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/media.json",
+        "TriggerDescription": {
+          "Rotate": "不透明度每格 5%；按住旋转 1%",
+          "Push": "弹幕开关",
+          "Touch": "弹幕开关"
+        }
+      }
+    },
+    {
+      "UUID": "com.peter.bilibili.media-speed",
+      "Name": "视频 · 倍速",
+      "Icon": "imgs/actions/media-speed",
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "视频 · 倍速",
+      "States": [
+        {
+          "Image": "imgs/keys/media-speed",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/media.json",
+        "TriggerDescription": {
+          "Rotate": "点播预览倍率，停转后生效。直播切换观看模式",
+          "Push": "点播短按恢复 1 倍，长按临时快进，松开恢复原速。直播按下还原窗口",
+          "Touch": "点播切换 1 / 2 倍速，直播切到下一模式"
+        }
+      }
+    }
+  ]
+}

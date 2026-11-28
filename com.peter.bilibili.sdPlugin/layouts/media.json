@@ -1,0 +1,112 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "BilibiliMedia",
+  "items": [
+    {
+      "key": "background",
+      "type": "pixmap",
+      "rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "background": "#14171e",
+      "zOrder": 0
+    },
+    {
+      "key": "title",
+      "type": "text",
+      "rect": [
+        12,
+        6,
+        176,
+        22
+      ],
+      "font": {
+        "size": 13,
+        "weight": 600
+      },
+      "color": "#fb7299",
+      "alignment": "left",
+      "zOrder": 1
+    },
+    {
+      "key": "icon",
+      "type": "pixmap",
+      "rect": [
+        12,
+        32,
+        32,
+        32
+      ],
+      "zOrder": 1
+    },
+    {
+      "key": "value",
+      "type": "text",
+      "rect": [
+        51,
+        29,
+        141,
+        39
+      ],
+      "font": {
+        "size": 24,
+        "weight": 600
+      },
+      "color": "#ffffff",
+      "alignment": "left",
+      "text-overflow": "ellipsis",
+      "zOrder": 1
+    },
+    {
+      "key": "indicator",
+      "type": "bar",
+      "rect": [
+        12,
+        71,
+        176,
+        3
+      ],
+      "value": 0,
+      "range": {
+        "min": 0,
+        "max": 100
+      },
+      "bar_bg_c": "#303745",
+      "bar_fill_c": "#00aeec",
+      "border_w": 0,
+      "zOrder": 1
+    },
+    {
+      "key": "hint",
+      "type": "text",
+      "rect": [
+        12,
+        80,
+        176,
+        16
+      ],
+      "font": {
+        "size": 11
+      },
+      "color": "#a6aeba",
+      "alignment": "left",
+      "text-overflow": "ellipsis",
+      "zOrder": 1
+    },
+    {
+      "key": "idleLogo",
+      "type": "pixmap",
+      "rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "enabled": false,
+      "zOrder": 2
+    }
+  ]
+}

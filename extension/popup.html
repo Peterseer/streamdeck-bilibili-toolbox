@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>B 站旋钮助手</title><link rel="stylesheet" href="popup.css"></head>
+<body><header><img src="icons/128.png" alt=""><div><h1>B 站旋钮助手</h1><p>视频与直播控制</p></div><span id="dot"></span></header>
+<main><p id="status" role="status" aria-live="polite">正在读取连接状态…</p>
+<section id="pairing"><label for="code">首次连接：输入 6 位配对码</label><p class="hint">在 Stream Deck 中选中一个视频旋钮，点击「生成配对码」。</p><form id="pair-form"><input id="code" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="000000" aria-label="6 位配对码"><button type="submit">配对</button></form></section>
+<section><div class="row"><label for="target">控制哪个视频或直播间</label><button class="link" id="refresh" type="button">刷新列表</button></div><select id="target"><option value="auto">自动选择</option></select><p class="hint">自动模式优先当前 B 站标签页。选择具体页面可锁定目标。</p><div class="video"><strong id="title">尚未发现播放器</strong><p id="detail">打开 B 站视频或直播间</p></div></section>
+<div class="test-controls"><button id="back" class="secondary" type="button">−5 秒</button><button id="play" class="secondary" type="button">播放 / 暂停</button><button id="forward" class="secondary" type="button">+5 秒</button></div>
+<p id="error" role="alert"></p><button id="connect" class="link" type="button">重新连接 Stream Deck</button>
+<footer>支持 B 站视频与直播间，旋钮通过本机连接。</footer></main><script src="popup.js"></script></body></html>

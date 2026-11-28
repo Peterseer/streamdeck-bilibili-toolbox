@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "B 站旋钮助手 · Stream Deck+",
+  "version": "1.2.1",
+  "description": "用 Stream Deck+ 控制 B 站视频和直播间的播放、音量、弹幕、倍速与观看模式。",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "scripting", "alarms"],
+  "host_permissions": ["https://www.bilibili.com/*", "https://live.bilibili.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "B 站旋钮助手", "default_popup": "popup.html", "default_icon": { "16":"icons/16.png", "32":"icons/32.png", "128":"icons/128.png" } },
+  "icons": { "16":"icons/16.png", "32":"icons/32.png", "128":"icons/128.png" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; connect-src ws://127.0.0.1:29177" }
+}

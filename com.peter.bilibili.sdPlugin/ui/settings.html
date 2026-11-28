@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>B 站工具箱</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <header><img src="../imgs/dials/logo.png" alt="bilibili"><div><h1>B 站工具箱</h1><p id="action-name">账号与显示设置</p></div></header>
+  <main>
+    <section id="media-settings" hidden>
+      <p class="status" id="media-status" role="status">等待浏览器扩展连接</p>
+      <p class="help" id="media-target">首次使用，请安装「B 站旋钮助手」浏览器扩展。</p>
+      <button id="pair-browser" type="button">生成配对码</button>
+      <div id="pair-box" hidden><strong id="pair-code"></strong><p class="help">在浏览器扩展中输入此码，5 分钟内有效。配对成功后会自动重连。</p></div>
+      <p class="help">支持 Chrome / Edge。旋钮控制无需绑定 B 站 UID。扩展中可指定或锁定要控制的视频。</p>
+      <label class="toggle-option" for="idle-animation"><input id="idle-animation" type="checkbox" checked>待机字标动画</label>
+      <p class="help">依次放置进度、音量、弹幕、倍速，待机时会合成一枚字标。关闭其中任一旋钮的动画，即可让整条字标静止。</p>
+    </section>
+    <div id="account-settings">
+    <section class="account-card">
+      <img id="avatar" src="../imgs/dials/profile.png" alt="账号头像">
+      <div><strong id="account-name">尚未绑定账号</strong><p id="account-detail">绑定后自动显示头像与粉丝数</p></div>
+      <span class="dot" id="account-dot"></span>
+    </section>
+    <form id="account-form">
+      <label for="uid">B 站 UID <span>整个工具箱共用</span></label>
+      <input id="uid" name="uid" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="个人主页网址中的数字" aria-describedby="uid-help">
+      <p class="help" id="uid-help">例如 space.bilibili.com/<b>123456</b> 中的 123456。仅需公开 UID，无需密码或 Cookie。</p>
+      <label for="interval">自动刷新粉丝数</label>
+      <select id="interval"><option value="60">每 1 分钟</option><option value="180">每 3 分钟</option><option value="300" selected>每 5 分钟（推荐）</option><option value="600">每 10 分钟</option></select>
+      <div class="buttons"><button id="bind" type="submit">绑定 / 保存</button><button id="refresh" type="button" class="secondary">立即刷新</button></div>
+    </form>
+    <p class="status" id="status" role="status" aria-live="polite">正在连接 Stream Deck…</p>
+    <p class="time" id="updated"></p>
+    <section id="follower-options" hidden>
+      <label for="number-format">这个按键的数值格式</label>
+      <select id="number-format"><option value="exact">完整数字（123,456）</option><option value="compact">万 / 亿（12.35万）</option></select>
+      <div class="change-colors">
+        <label for="gain-color">增加颜色<input id="gain-color" type="color" value="#63d8a1"></label>
+        <label for="loss-color">减少颜色<input id="loss-color" type="color" value="#ff6b7a"></label>
+      </div>
+      <button id="reset-colors" type="button" class="text-button">恢复默认绿 / 红</button>
+      <p class="help">按键底部显示与上次成功检测相比的增减数量。首次读取或数量不变时留空；颜色设置自动保存。</p>
+    </section>
+    <button id="unbind" type="button" class="text-button" disabled>解除 UID 绑定</button>
+    </div>
+    <section class="instructions"><h2>如何使用</h2><p id="instructions">首页、动态和直播入口无需绑定。网页使用默认浏览器中的登录状态。</p></section>
+    <footer>B 站官方网页图标 · 个人自用插件<br>UID 仅用于读取公开资料；绑定不是网页登录。</footer>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>

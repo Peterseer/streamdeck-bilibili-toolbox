@@ -1,0 +1,15 @@
+node_modules/
+.cache/
+backup/
+signing/
+*.pem
+research/
+com.peter.bilibili.sdPlugin/logs/
+*.log
+/dist/
+/preview/*
+!/preview/overview.png
+!/preview/media-states.png
+!/preview/idle-strip.svg
+!/preview/dial-settings.png
+!/preview/extension-popup.png

@@ -1,0 +1,28 @@
+{
+  "name": "streamdeck-bilibili-toolbox",
+  "version": "1.2.1",
+  "private": true,
+  "type": "module",
+  "description": "Bilibili shortcuts, avatar and follower count for Stream Deck+",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "validate": "streamdeck validate com.peter.bilibili.sdPlugin --no-update-check",
+    "pack": "streamdeck pack com.peter.bilibili.sdPlugin --output dist --no-update-check --no-file-list",
+    "pack:crx": "node scripts/pack-crx.mjs",
+    "verify:live": "node scripts/check-live.mjs",
+    "test:browser": "node scripts/test-extension.mjs",
+    "verify:player": "node scripts/check-player-live.mjs"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "3.0.6"
+  },
+  "devDependencies": {
+    "@elgato/cli": "latest",
+    "@resvg/resvg-js": "latest",
+    "acorn": "^8.19.0",
+    "esbuild": "latest",
+    "playwright": "^1.65.1",
+    "ws": "latest"
+  }
+}

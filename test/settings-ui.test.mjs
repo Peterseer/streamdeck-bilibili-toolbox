@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+
+test('settings UI validates UID, binds through plugin, shows real status and clears binding',async()=>{
+  const html=await fs.readFile('com.peter.bilibili.sdPlugin/ui/settings.html','utf8');
+  const elements=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(([,id])=>[id,{value:'',textContent:'',disabled:false,hidden:false,events:{},attributes:{},classList:{toggle(){}},addEventListener(name,fn){this.events[name]=fn},setAttribute(k,v){this.attributes[k]=v},removeAttribute(k){delete this.attributes[k]}}]));
+  const messages=[];let socket, timerId=0;const timers=new Map();
+  class WebSocket {static OPEN=1;constructor(){socket=this;this.readyState=1}send(message){
+    const parsed=JSON.parse(message);
+    if(parsed.event!=='registerPropertyInspector') assert.equal(parsed.context,'pi','Real host rejects action context on the property-inspector connection');
+    messages.push(parsed);
+  }}
+  const context={window:{},document:{getElementById:id=>elements.get(id)},WebSocket,console,Date,JSON,Number,Boolean,String,setTimeout:fn=>{timers.set(++timerId,fn);return timerId},clearTimeout:id=>timers.delete(id)};
+  vm.runInNewContext(await fs.readFile('com.peter.bilibili.sdPlugin/ui/settings.js','utf8'),context);
+  context.window.connectElgatoStreamDeckSocket('12345','pi','registerPropertyInspector','{}',JSON.stringify({context:'key',action:'com.peter.bilibili.followers',payload:{settings:{}}}));
+  socket.onopen();assert.equal(messages[0].event,'registerPropertyInspector');
+  const el=id=>elements.get(id);
+  el('uid').value='<invalid>';el('account-form').events.submit({preventDefault(){}});
+  assert.equal(el('uid').attributes['aria-invalid'],'true');
+  el('uid').value='1234567890123456789';el('interval').value='60';el('account-form').events.submit({preventDefault(){}});
+  assert.deepEqual(messages.at(-1).payload,{type:'bind',uid:'1234567890123456789',interval:60});
+  assert.equal(messages.at(-1).context,'pi');
+  socket.onmessage({data:JSON.stringify({event:'sendToPropertyInspector',payload:{type:'status',settings:{uid:'2',interval:60},name:'测试账号',avatar:'data:image/png;base64,example',followers:0,statsAt:100000,profileAt:100000,statsError:'',profileError:'',loading:false}})});
+  assert.equal(el('avatar').src,'data:image/png;base64,example');
+  assert.equal(timers.size,0,'A backend reply cancels the timeout');
+  assert.ok(el('account-detail').textContent.includes('0 粉丝'));assert.equal(el('refresh').disabled,false);
+  el('number-format').value='compact';el('number-format').events.change();
+  assert.equal(messages.at(-1).event,'setSettings');assert.equal(messages.at(-1).payload.compact,true);
+  el('gain-color').value='#00ffaa';el('gain-color').events.change();
+  assert.equal(messages.at(-1).payload.gainColor,'#00ffaa');assert.equal(messages.at(-1).payload.compact,true);
+  el('loss-color').value='#e00000';el('loss-color').events.change();
+  assert.equal(messages.at(-1).payload.lossColor,'#e00000');assert.equal(messages.at(-1).payload.gainColor,'#00ffaa');
+  socket.onmessage({data:JSON.stringify({event:'didReceiveSettings',payload:{settings:{compact:true,gainColor:'#123456',lossColor:'#654321'}}})});
+  assert.equal(el('gain-color').value,'#123456');assert.equal(el('loss-color').value,'#654321');
+  el('reset-colors').events.click();assert.equal(messages.at(-1).payload.gainColor,'#63d8a1');assert.equal(messages.at(-1).payload.lossColor,'#ff6b7a');
+  assert.equal(messages.at(-1).payload.compact,true);
+  el('unbind').events.click();assert.equal(messages.at(-1).payload.type,'unbind');
+  assert.equal(timers.size,1);[...timers.values()][0]();
+  assert.ok(el('status').textContent.includes('插件未响应'),'A dropped request must not leave the UI saving forever');
+  context.window.connectElgatoStreamDeckSocket('12345','pi','registerPropertyInspector','{}',JSON.stringify({context:'dial',action:'com.peter.bilibili.media-volume',payload:{settings:{idleAnimation:false,customValue:'keep'}}}));
+  socket.onopen();assert.equal(el('idle-animation').checked,false);
+  el('idle-animation').checked=true;el('idle-animation').events.change();
+  assert.equal(messages.at(-1).event,'setSettings');assert.equal(messages.at(-1).payload.idleAnimation,true);assert.equal(messages.at(-1).payload.customValue,'keep');
+  socket.onmessage({data:JSON.stringify({event:'sendToPropertyInspector',payload:{type:'status',bridge:{connected:true,player:{available:false}}}})});
+  assert.match(el('media-target').textContent,/等待视频/);
+  socket.onmessage({data:JSON.stringify({event:'didReceiveSettings',payload:{settings:{idleAnimation:false}}})});
+  assert.equal(el('idle-animation').checked,false);
+});
